@@ -15,6 +15,7 @@ import { Download } from '@/adapters/ui/icons';
 import { downloadCsvText, tableToCsv } from '@/components/ResultChart';
 import { DynamicTable } from './DynamicTable';
 import { FormattedContent } from './FormattedContent';
+import { LlmLogsPanel } from './LlmLogsPanel';
 
 type SingleCellResult = { column: string; value: string };
 
@@ -137,6 +138,15 @@ export const MessageBubble = ({ message }: MessageBubbleProps) => {
 						singleCell={singleCellResult}
 						timestamp={message.timestamp}
 						className={showText || showSql ? 'mt-3' : undefined}
+					/>
+				)}
+
+				{!isUser && message.llmLogs && message.llmLogs.length > 0 && (
+					<LlmLogsPanel
+						logs={message.llmLogs}
+						collapsible
+						defaultOpen={false}
+						className="mt-3"
 					/>
 				)}
 
